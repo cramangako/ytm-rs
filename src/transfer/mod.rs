@@ -35,7 +35,7 @@ const PLAYLIST_MAX: usize = 5000;
 /// How often progress is written while searching or liking.
 const SAVE_EVERY: Duration = Duration::from_secs(5);
 /// The credential the Spotify sign-in (`sp_dc` cookie) is saved under.
-const VAULT: &str = "spotify sp_dc";
+pub const VAULT: &str = "spotify sp_dc";
 
 /// How a song came out of the search.
 #[derive(Clone, PartialEq, serde::Serialize, serde::Deserialize)]

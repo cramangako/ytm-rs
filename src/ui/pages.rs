@@ -3233,7 +3233,10 @@ fn settings_tab(app: &mut App, ui: &mut Ui, tab: SettingsTab) {
             settings_app_icon(app, ui);
         }
         SettingsTab::Mini => settings_mini(app, ui),
-        SettingsTab::Account => settings_account(app, ui),
+        SettingsTab::Account => {
+            settings_account(app, ui);
+            super::profiles::settings(app, ui);
+        }
         SettingsTab::Connections => {
             settings_connections(app, ui);
             super::presence::settings(app, ui);

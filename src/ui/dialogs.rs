@@ -347,6 +347,19 @@ impl App {
             }
             return;
         }
+        if let Some(Dialog::ConfirmDeleteProfile(profile)) = &self.dialog {
+            let id = profile.id.clone();
+            let body = crate::tr!("dialog-delete-profile-body", name = super::profiles::label(profile));
+            match confirm(ctx, crate::tr!("dialog-delete-profile-title"), &body, crate::tr!("ui-delete"), crate::tr!("dialog-delete-profile")) {
+                Some(true) => {
+                    self.dialog = None;
+                    self.delete_profile(&id);
+                }
+                Some(false) => self.dialog = None,
+                None => {}
+            }
+            return;
+        }
         if let Some(Dialog::ConfirmDeleteUpload { entity, title }) = &self.dialog {
             let (entity, title) = (entity.clone(), title.clone());
             let body = crate::tr!("dialog-delete-upload-body", title = title.as_str());
@@ -404,6 +417,9 @@ impl App {
             Dialog::EditPlaylist { .. } => crate::tr!("dialog-edit-playlist"),
             Dialog::ConfirmDelete { .. } => crate::tr!("dialog-delete-playlist"),
             Dialog::ConfirmDeleteUpload { .. } => crate::tr!("dialog-delete-upload"),
+            Dialog::NameProfile { id: None, .. } => crate::tr!("settings-profile-new"),
+            Dialog::NameProfile { id: Some(_), .. } => crate::tr!("dialog-rename-profile"),
+            Dialog::ConfirmDeleteProfile(_) => crate::tr!("dialog-delete-profile"),
             Dialog::ConfirmClearCache => crate::tr!("settings-clear-cache"),
             Dialog::ConfirmClearHistory => crate::tr!("settings-clear-history"),
             Dialog::ConfirmClearRecognized => crate::tr!("dialog-clear-recognized"),
@@ -444,7 +460,8 @@ impl App {
                 Dialog::Description { .. } => 8,
                 Dialog::ManualLyrics(_) => 9,
                 Dialog::ThemeUpdates(_) => 10,
-                Dialog::ConfirmDelete { .. } | Dialog::ConfirmDeleteUpload { .. } | Dialog::ConfirmClearCache | Dialog::ConfirmClearHistory | Dialog::ConfirmClearRecognized | Dialog::PairPhone | Dialog::ConfirmSource(_) | Dialog::ConfirmTheme(_) | Dialog::AlbumCover(_) => 6,
+                Dialog::NameProfile { .. } => 11,
+                Dialog::ConfirmDelete { .. } | Dialog::ConfirmDeleteProfile(_) | Dialog::ConfirmDeleteUpload { .. } | Dialog::ConfirmClearCache | Dialog::ConfirmClearHistory | Dialog::ConfirmClearRecognized | Dialog::PairPhone | Dialog::ConfirmSource(_) | Dialog::ConfirmTheme(_) | Dialog::AlbumCover(_) => 6,
             },
         ));
         // The same modal card as "Delete playlist?" and the update dialog.
@@ -519,6 +536,21 @@ impl App {
                         }
                         done |= cancel;
                     }
+                    Dialog::NameProfile { id, name } => {
+                        let field = text_field(ui, crate::tr!("dialog-name"), name, false, "");
+                        // Looked at before the field has the focus again, which Enter takes from it.
+                        let enter = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                        if ui.memory(|m| m.focused().is_none()) { field.request_focus(); }
+                        ui.add_space(24.0);
+                        let named = !crate::profiles::clean_name(name).is_empty();
+                        let save = if id.is_some() { crate::tr!("settings-save") } else { crate::tr!("ui-create") };
+                        let (ok, _, cancel) = dialog_buttons(ui, save, None, named, accent);
+                        if (ok || enter) && named {
+                            self.name_profile(id.as_deref(), name);
+                            done = true;
+                        }
+                        done |= cancel;
+                    }
                     Dialog::EditPlaylist { id, title, description, privacy, thumbs, cover } => {
                         let picked = {
                             let mut slot = self.picked_cover.lock().unwrap();
@@ -585,7 +617,7 @@ impl App {
                     }
                     Dialog::Description { text, .. } => done = description_dialog(ui, text),
                     Dialog::ThemeUpdates(asked) => done = self.theme_updates_dialog(ui, asked, accent),
-                    Dialog::ManualLyrics(_) | Dialog::ConfirmDelete { .. } | Dialog::ConfirmDeleteUpload { .. } | Dialog::ConfirmClearCache | Dialog::ConfirmClearHistory | Dialog::ConfirmClearRecognized | Dialog::PairPhone | Dialog::ConfirmSource(_) | Dialog::ConfirmTheme(_) | Dialog::AlbumCover(_) => unreachable!("drawn on their own, above"),
+                    Dialog::ManualLyrics(_) | Dialog::ConfirmDelete { .. } | Dialog::ConfirmDeleteProfile(_) | Dialog::ConfirmDeleteUpload { .. } | Dialog::ConfirmClearCache | Dialog::ConfirmClearHistory | Dialog::ConfirmClearRecognized | Dialog::PairPhone | Dialog::ConfirmSource(_) | Dialog::ConfirmTheme(_) | Dialog::AlbumCover(_) => unreachable!("drawn on their own, above"),
                 }
             });
         });

@@ -26,7 +26,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 const FILE: &str = "link.json";
-const VAULT: &str = "link-sources";
+pub const VAULT: &str = "link-sources";
 /// The app's settings, and what the number is called in them.
 const SETTINGS: &str = "app.ron";
 pub const STAMP: &str = "link_stamp";

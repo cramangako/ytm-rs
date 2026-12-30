@@ -69,6 +69,7 @@ mod open;
 mod opus;
 mod playlist_export;
 mod preset;
+mod profiles;
 mod recognize;
 mod remote;
 mod shader;
@@ -165,7 +166,7 @@ fn main() -> eframe::Result {
     // A folder the user chose is theirs to share.
     #[cfg(unix)]
     if std::env::var_os("YTM_DATA_DIR").is_none() && update::portable_dir().is_none() {
-        keep_private(&data_dir());
+        keep_private(&base_dir());
     }
     settle_window_system();
     trim_heap_periodically();
@@ -177,6 +178,8 @@ fn main() -> eframe::Result {
     // The user's own audio sources, read from the credential store: off this thread, so
     // the window doesn't wait for it. A song started before they're read plays from YouTube.
     std::thread::spawn(|| drop(sources::load(&data_dir())));
+    // A profile deleted just before the app closed may not be all gone.
+    std::thread::spawn(|| profiles::at_launch().erase_deleted());
     // What a run that ended badly left of a download from one of them.
     std::thread::spawn(|| backend::sweep_own_parts(&data_dir()));
     rtss::init(&data_dir());
@@ -606,8 +609,6 @@ fn log_native_crashes() {
     unsafe { SetUnhandledExceptionFilter(Some(crashed)) };
 }
 
-/// Settings, caches and the sign-in: `data` beside the portable build's exe, else the
-/// user's app data. Dev hook: YTM_DATA_DIR runs on a separate profile.
 /// Whether the desktop session and this run's window use Wayland. The window can use
 /// XWayland for desktop features that need X11 window controls.
 static WAYLAND: OnceLock<(bool, bool)> = OnceLock::new();
@@ -718,7 +719,14 @@ fn settle_window_system() {
     let _ = WAYLAND.set((wayland, wayland && !x11));
 }
 
+/// The open profile's settings, caches and sign-in: `base_dir`, or a folder in it.
 pub fn data_dir() -> std::path::PathBuf {
+    profiles::at_launch().data_dir()
+}
+
+/// The app's data folder, with every profile in it: `data` beside the portable build's exe,
+/// else the user's app data. Dev hook: YTM_DATA_DIR is another to use.
+pub fn base_dir() -> std::path::PathBuf {
     if let Some(d) = std::env::var_os("YTM_DATA_DIR") {
         return d.into();
     }

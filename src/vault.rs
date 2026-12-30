@@ -13,8 +13,8 @@ use std::path::Path;
 const SERVICE: &str = "ytm-rs";
 
 /// The credential names for `name`, scoped to the data folder when it isn't the
-/// default one (`YTM_DATA_DIR` dev profiles, tests), so those never share or touch
-/// the real sign-ins.
+/// default one (other profiles, `YTM_DATA_DIR`, tests), so those never share or touch
+/// the real sign-ins. A new name goes in `profiles::SECRETS` too, to go with its profile.
 fn key(name: &str, data_dir: &Path) -> String {
     let default = directories::ProjectDirs::from("", "", "ytm-rs").map(|d| d.data_dir().to_path_buf());
     if default.as_deref() == Some(data_dir) {

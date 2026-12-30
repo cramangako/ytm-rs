@@ -28,7 +28,7 @@ static API: LazyLock<Option<(String, String)>> = LazyLock::new(|| {
 });
 
 const ROOT: &str = "https://ws.audioscrobbler.com/2.0/";
-const VAULT: &str = "lastfm";
+pub const VAULT: &str = "lastfm";
 /// Last.fm takes up to 50 scrobbles per request.
 const BATCH: usize = 50;
 /// How long to wait for the user to allow access in the browser.

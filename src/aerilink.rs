@@ -53,12 +53,13 @@ use crate::audio::tempo::{MAX_SPEED, MIN_SPEED};
 use crate::model::Track;
 use crate::remote::RepeatMode;
 
+pub use ledger::VAULT as SOURCES_VAULT;
 pub use ledger::{IMPORTED, Kind, Ledger, Marks, STAMP, When, drop_saved_sources, hash, saved_sources};
 
 /// Where it listens, unless something else does: phones go by the port that's advertised.
 const PORT: u16 = 26541;
 const SERVICE: &str = "_aeri._tcp.local.";
-const VAULT: &str = "link";
+pub const VAULT: &str = "link";
 /// The user name of the pairing's SRP.
 const USER: &[u8] = b"aeri-link";
 /// What each side sends first: the name, and the version of the handshake and the framing.

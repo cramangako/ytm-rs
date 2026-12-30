@@ -106,10 +106,11 @@ pub fn set_model(id: &str) {
     }
 }
 
-/// Sing's folder in the app's data folder.
+/// Sing's folder in the app's data folder: one for every profile, as what it downloads is
+/// large and the same for all of them.
 pub fn dir() -> PathBuf {
     static DIR: OnceLock<PathBuf> = OnceLock::new();
-    DIR.get_or_init(|| crate::data_dir().join("sing")).clone()
+    DIR.get_or_init(|| crate::base_dir().join("sing")).clone()
 }
 
 /// Whether this platform can run Sing at all.

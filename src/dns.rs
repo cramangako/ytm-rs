@@ -29,7 +29,7 @@ const TYPE_CNAME: u16 = 5;
 const TYPE_AAAA: u16 = 28;
 const CLASS_IN: u16 = 1;
 const DOH_MIME: &str = "application/dns-message";
-const VAULT: &str = "dns";
+pub const VAULT: &str = "dns";
 
 /// Maximum DoH response body size accepted (64 KiB, RFC 1035 message limit).
 const MAX_DOH_RESPONSE: usize = 64 * 1024;

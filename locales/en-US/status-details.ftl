@@ -99,3 +99,4 @@ status-downloads-moved-but = { $count ->
    *[other] { $count } files couldn't be moved and are still in the old folder
 }
 status-downloads-not-moved = Your music couldn't be moved. It's still in the old folder.
+status-profiles-not-saved = Couldn't save the profiles: { $error }

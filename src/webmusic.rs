@@ -94,7 +94,7 @@ impl std::fmt::Display for Revoked {
 impl std::error::Error for Revoked {}
 
 /// The credential the session is saved under (see [`crate::vault`]).
-const VAULT: &str = "google session";
+pub const VAULT: &str = "google session";
 /// Where versions up to 0.2.12 kept the session, in plain text; moved into the
 /// credential store on first launch.
 const FILE: &str = "account.json";

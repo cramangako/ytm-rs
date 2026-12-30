@@ -66,6 +66,19 @@ settings-switching = Switching…
 settings-music-premium = My account has YouTube Music Premium
 settings-music-premium-desc = Turn on if songs are slow to start while signed in with Music Premium. They start through the faster built-in player, and if YouTube refuses one, it plays the usual way.
 
+# Local profiles, each with its own sign-in and settings, for people who share a computer.
+settings-profiles = Profiles
+settings-profiles-note = For sharing this computer: each profile has its own settings, sign-ins, queue and listening history. They aren't locked, so anyone using this computer can switch to any of them.
+# The first profile, until it's given a name.
+settings-profile-first = Main
+settings-profile-in-use = In use
+# A button: closes Aeri and opens it with this profile.
+settings-profile-switch = Switch
+settings-profile-rename = Rename
+settings-profile-new = New profile
+settings-profile-new-desc = Starts signed out, with the default settings. Switching to a profile restarts Aeri.
+settings-profile-add = Add
+
 ## Playback
 
 settings-autoplay = Autoplay

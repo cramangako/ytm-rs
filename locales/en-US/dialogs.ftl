@@ -10,6 +10,11 @@ dialog-clear-recognized = Clear recognized songs
 dialog-cache-frees-space = This frees up space.
 dialog-delete-playlist-title = Delete playlist?
 dialog-delete-playlist = Delete playlist
+dialog-rename-profile = Rename profile
+dialog-delete-profile-title = Delete profile?
+dialog-delete-profile = Delete profile
+# { $name }: the profile's name.
+dialog-delete-profile-body = “{ $name }” is deleted from this computer, with its settings, sign-ins, queue and listening history. Songs it downloaded stay in their folder. This can't be undone.
 dialog-delete-upload-title = Delete upload?
 dialog-delete-upload = Delete upload
 # Before each of the listener's own audio sources is added.

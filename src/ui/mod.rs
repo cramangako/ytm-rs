@@ -35,6 +35,7 @@ mod mini;
 mod move_downloads;
 mod notes;
 mod presence;
+mod profiles;
 mod nowplaying;
 mod offline_playlists;
 mod pace;
@@ -483,6 +484,10 @@ enum Dialog {
     ConfirmClearRecognized,
     /// The code to pair a phone by (Settings › Connections › Aeri on your phone).
     PairPhone,
+    /// Naming a profile (Settings › Account › Profiles): a new one without an `id`.
+    NameProfile { id: Option<String>, name: String },
+    /// Deleting a profile, asked about first.
+    ConfirmDeleteProfile(crate::profiles::Profile),
     /// Adding one of the user's own audio sources (Settings › Playback › Sources), each
     /// asked about first.
     ConfirmSource(crate::sources::UserSource),
@@ -1400,6 +1405,8 @@ pub struct App {
     backdrop_saved: crate::backdrop::Backdrop,
     /// Settings › Appearance › App icon (`appicon::ALL` id).
     app_icon: &'static str,
+    /// Settings › Account › Profiles.
+    profiles: crate::profiles::Profiles,
     /// The tray icon, while "Close to tray" is on.
     tray: Option<crate::tray::Tray>,
     /// The window's title as last set (`sync_title`).
@@ -1914,6 +1921,7 @@ impl App {
             pill_saved,
             backdrop_saved,
             app_icon,
+            profiles: crate::profiles::at_launch().clone(),
             tray: None,
             window_title: "Aeri".to_owned(),
             song_notifications: get("song_notifications").is_some_and(|v| v == "1"),

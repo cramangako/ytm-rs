@@ -53,7 +53,7 @@ impl Setting {
 
 /// Environment variable that hands the setting to child processes (sign-in windows).
 const CHILD_ENV: &str = "YTM_PROXY_CHILD";
-const VAULT: &str = "proxy";
+pub const VAULT: &str = "proxy";
 
 static ACTIVE: OnceLock<Setting> = OnceLock::new();
 

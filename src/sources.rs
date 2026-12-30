@@ -47,7 +47,7 @@ use url::Url;
 use crate::model::Track;
 use crate::transfer::{VARIANTS, norm};
 
-const VAULT: &str = "sources";
+pub const VAULT: &str = "sources";
 /// How long all sources together may take over a song. Nobody waits this long: a song that's
 /// to play now starts from elsewhere after a few seconds (`backend::HEAD_START`), and the
 /// asking goes on behind it, as it does for the next song and for downloads.

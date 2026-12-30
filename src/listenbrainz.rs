@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 const ROOT: &str = "https://api.listenbrainz.org/1/";
-const VAULT: &str = "listenbrainz";
+pub const VAULT: &str = "listenbrainz";
 /// ListenBrainz takes up to 1000 listens per request; this keeps each one small.
 const BATCH: usize = 100;
 

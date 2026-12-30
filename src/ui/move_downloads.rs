@@ -53,11 +53,13 @@ impl App {
             MoveDownloads::Looking => match crate::downloads::move_offer() {
                 // It's a matter of moments, and nothing else might draw by then.
                 None => ctx.request_repaint_after(std::time::Duration::from_millis(100)),
-                Some(None) => self.move_downloads = MoveDownloads::Over { answered: false },
-                Some(Some(offer)) => {
+                // With other profiles there may be songs of theirs in that folder too, which
+                // they'd go on looking for there.
+                Some(Some(offer)) if self.profiles.list().len() == 1 => {
                     self.move_downloads = MoveDownloads::Asking(offer);
                     ctx.request_repaint();
                 }
+                Some(_) => self.move_downloads = MoveDownloads::Over { answered: false },
             },
             MoveDownloads::Moving(_, done) => {
                 let moved = match done.try_recv() {
