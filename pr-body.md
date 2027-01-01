@@ -20,7 +20,7 @@ Refs #1121
 ### Checked
 
 - [x] `cargo clippy --locked --all-targets -- -D warnings`
-- [x] `cargo test --locked`: 2423 passed, 0 failed, 55 ignored. 13 are new, for the profiles. One older test needs `localhost.` to resolve, which it didn't on the test machine, so I added it to the hosts file.
+- [x] `cargo test --locked`: 2550 passed, 0 failed, 56 ignored. 13 are new, for the profiles. One older test needs `localhost.` to resolve, which it didn't on the test machine, so I added it to the hosts file.
 - Ran the app on: Linux (Ubuntu 24.04, X11, on a virtual display)
 - Account: signed out, with a made-up saved ListenBrainz login in each profile
 - What I tried, with real clicks and keys:
@@ -30,6 +30,7 @@ Refs #1121
   - With the normal data folder, the portable one and `YTM_DATA_DIR`.
   - A damaged `profiles.json`: the first profile opens and the file is kept as `profiles.json.bad`. A list that can't be saved: it says so and nothing changes.
   - The settings search, a 40-character name and the app's smallest window.
+  - After merging the latest `main`: the section, its menu and windows, and a switch again.
 
 ### Screenshots
 
